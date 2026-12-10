@@ -1,0 +1,77 @@
+---
+layout: course
+---
+<section aria-labelledby="course-announcements">
+  <h2 id="course-announcements">Announcements</h2>
+  {% if page.announcements.size > 0 %}
+    <ul>
+      {% for announcement in page.announcements %}
+        <li>
+          {% if announcement.date %}
+            <time datetime="{{ announcement.date | date: '%Y-%m-%d' }}">{{ announcement.date | date: '%-d %B %Y' }}</time>
+          {% endif %}
+          {{ announcement.message | markdownify }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No announcements yet.</p>
+  {% endif %}
+</section>
+
+{% if page.code or page.past_terms or page.source %}
+  <section aria-labelledby="course-details-heading">
+    <h2 id="course-details-heading">Course details</h2>
+    <dl>
+      {% if page.code %}
+        <dt>Course code</dt>
+        <dd>{{ page.code | escape }}</dd>
+      {% endif %}
+      {% if page.past_terms.size > 0 %}
+        <dt>Past offering terms</dt>
+        <dd>{{ page.past_terms | join: ', ' | escape }}</dd>
+      {% endif %}
+      {% if page.source %}
+        <dt>Source</dt>
+        <dd><a href="{{ page.source | escape }}">Original KFUPM course page</a></dd>
+      {% endif %}
+    </dl>
+  </section>
+{% endif %}
+
+{% if page.instructor_email or page.instructor_office %}
+  <section aria-labelledby="course-instructor-heading">
+    <h2 id="course-instructor-heading">Instructor contact</h2>
+    <ul>
+      {% if page.instructor_email %}
+        <li>
+          Email: <a href="mailto:{{ page.instructor_email | escape }}">{{ page.instructor_email | escape }}</a>
+        </li>
+      {% endif %}
+      {% if page.instructor_office %}
+        <li>Office: {{ page.instructor_office | escape }}</li>
+      {% endif %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if page.teaching_assistants.size > 0 %}
+  <section aria-labelledby="course-ta-heading">
+    <h2 id="course-ta-heading">Teaching assistants</h2>
+    <ul>
+      {% for assistant in page.teaching_assistants %}
+        <li>
+          {{ assistant.name | escape }}
+          {% if assistant.email %}
+            <a href="mailto:{{ assistant.email | escape }}">{{ assistant.email | escape }}</a>
+          {% endif %}
+          {% if assistant.office %}
+            · {{ assistant.office | escape }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{{ content }}

@@ -1,15 +1,31 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources for classes taught.
+title: Courses
+description: Current courses and past offerings at KFUPM.
 nav: true
 nav_order: 6
-calendar: true
 ---
 
-This page displays a collection of courses with detailed schedules, materials, and resources. You can organize your courses by years, terms, or topics.
+<h2>Current courses</h2>
+<ul>
+  {% assign current_courses = site.teachings | where: 'current', true | sort: 'code' %}
+  {% for course in current_courses %}
+    <li><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></li>
+  {% endfor %}
+</ul>
 
-{% include calendar.liquid calendar_id='test@gmail.com' timezone='Asia/Shanghai' %}
+<h2>Past courses</h2>
+<p>Term codes follow the <a href="https://faculty.kfupm.edu.sa/coe/atabakh/courses/">KFUPM faculty course record</a>.</p>
 
-{% include courses.liquid %}
+{% assign past_courses = site.teachings | where_exp: 'course', 'course.past_terms.size > 0' | sort: 'code' %}
+{% assign departments = past_courses | group_by: 'department' | sort: 'name' %}
+{% for department in departments %}
+
+  <h3>{{ department.name | escape }}</h3>
+  <ul>
+    {% for course in department.items %}
+      <li><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a> ({{ course.past_terms | join: ', ' }})</li>
+    {% endfor %}
+  </ul>
+{% endfor %}

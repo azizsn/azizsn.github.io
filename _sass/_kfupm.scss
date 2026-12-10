@@ -1,0 +1,53 @@
+:root {
+  --global-bg-color: #fff;
+  --global-text-color: #21272a;
+  --global-text-color-light: #4d5358;
+  --global-theme-color: #367454;
+  --global-hover-color: #2c5e65;
+  --global-hover-text-color: #fff;
+  --global-divider-color: #dde1e6;
+  --global-card-bg-color: #f2f4f8;
+  --global-code-bg-color: #edf4f0;
+  --global-footer-bg-color: #dde1e6;
+  --global-footer-text-color: #21272a;
+  --global-footer-link-color: #2c5e65;
+  --kfupm-heading-color: #2c5e65;
+  --kfupm-footer-hover-color: #00573f;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #182a2d;
+  --global-text-color: #f2f4f8;
+  --global-text-color-light: #becccf;
+  --global-theme-color: #a1d1b5;
+  --global-hover-color: #dac961;
+  --global-hover-text-color: #182a2d;
+  --global-divider-color: #456066;
+  --global-card-bg-color: #22383c;
+  --global-code-bg-color: #22383c;
+  --global-footer-bg-color: #142023;
+  --global-footer-text-color: #f2f4f8;
+  --global-footer-link-color: #a1d1b5;
+  --kfupm-heading-color: #becccf;
+  --kfupm-footer-hover-color: #dac961;
+}
+
+.post-title,
+.post h2,
+.post h3 {
+  color: var(--kfupm-heading-color);
+}
+
+footer.fixed-bottom a:hover,
+footer.fixed-bottom a:focus-visible {
+  color: var(--kfupm-footer-hover-color);
+}
+
+.post article :is(p, li, dd) a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.post article :is(p, li, dd) a:not(.btn):hover {
+  color: var(--global-hover-color);
+}

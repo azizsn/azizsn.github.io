@@ -11,6 +11,10 @@ cleanup() {
 trap cleanup EXIT
 
 cat >"${tmp_override}" <<'YAML'
+include:
+  - _pages
+  - 2022-12-10-giscus-comments.md
+  - 2015-10-20-disqus-comments.md
 giscus:
   repo: alshedivat/al-folio
   repo_id: R_kgDOExample
